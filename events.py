@@ -26,3 +26,15 @@ def generate_event() -> dict:
     ]
 
     return random.choice(events)
+
+def calculate_purchase_prices(products: dict, event: dict) -> dict:
+    new_prices = {}
+
+    for name, info in products.items():
+        old_price = info["purchase_price"]
+        factor = event["purchase_factor"]
+
+        new_price = round(old_price * factor)
+        new_prices[name] = max(1, new_price)
+
+    return new_prices
